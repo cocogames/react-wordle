@@ -28,7 +28,7 @@ export const SettingsModal = ({
 }: Props) => {
   return (
     <BaseModal title="Settings" isOpen={isOpen} handleClose={handleClose}>
-      <div className="flex flex-col mt-2 divide-y">
+      <div className="settings-group flex flex-col mt-3 divide-y">
         <SettingsToggle
           settingName="Hard Mode"
           flag={isHardMode}

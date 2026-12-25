@@ -1,3 +1,99 @@
 html.dark {
-  background-color: rgb(15, 23, 42);
+  background-color: #211d31;
+}
+
+.navbar {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--luomor-line);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 5px 24px rgba(41, 36, 63, 0.05);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.dark .navbar {
+  background: rgba(43, 37, 64, 0.84);
+}
+
+.navbar-content {
+  width: 100%;
+  max-width: 38rem;
+  min-height: 4.25rem;
+  margin: 0 auto;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--luomor-ink);
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.brand-seal {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 8px;
+  background: #6750c9;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  box-shadow: inset 0 -2px 0 rgba(41, 36, 63, 0.18),
+    0 4px 10px rgba(103, 80, 201, 0.2);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--luomor-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-icon:hover {
+  background: var(--luomor-soft);
+  color: var(--luomor-primary);
+}
+
+.right-icons {
+  gap: 0.15rem;
+}
+
+@media (max-width: 480px) {
+  .navbar-content {
+    min-height: 3.75rem;
+  }
+
+  .navbar-brand {
+    gap: 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .brand-seal {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

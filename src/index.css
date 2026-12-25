@@ -5,24 +5,286 @@
 :root {
   --animation-speed: 1000ms;
   --animation-speed-fast: 250ms;
-  --default-cell-bg-color: theme('colors.white');
-  --default-cell-border-color: theme('colors.black');
-  --default-cell-text-color: theme('colors.black');
-  --absent-cell-bg-color: theme('colors.slate.400');
-  --correct-cell-bg-color: theme('colors.green.400');
-  --present-cell-bg-color: theme('colors.yellow.400');
+  --luomor-primary: #6750c9;
+  --luomor-primary-deep: #503ba9;
+  --luomor-canvas: #f7f5fb;
+  --luomor-surface: #ffffff;
+  --luomor-ink: #29243f;
+  --luomor-muted: #756d89;
+  --luomor-line: #ded7eb;
+  --luomor-soft: #eee9f8;
+  --default-cell-bg-color: #ffffff;
+  --default-cell-border-color: #d8d0e8;
+  --default-cell-text-color: #29243f;
+  --absent-cell-bg-color: #8b8499;
+  --correct-cell-bg-color: #32847b;
+  --present-cell-bg-color: #d28a35;
 }
 
 .dark {
-  --default-cell-bg-color: theme('colors.slate.900');
-  --default-cell-border-color: theme('colors.white');
-  --default-cell-text-color: theme('colors.white');
-  --absent-cell-bg-color: theme('colors.slate.700');
+  --luomor-primary: #aa98ed;
+  --luomor-primary-deep: #c1b4f1;
+  --luomor-canvas: #211d31;
+  --luomor-surface: #2b2540;
+  --luomor-ink: #f3effb;
+  --luomor-muted: #b7aec9;
+  --luomor-line: #493e61;
+  --luomor-soft: #39304f;
+  --default-cell-bg-color: #2b2540;
+  --default-cell-border-color: #514567;
+  --default-cell-text-color: #f3effb;
+  --absent-cell-bg-color: #575061;
 }
 
 .high-contrast {
-  --correct-cell-bg-color: theme('colors.orange.400');
-  --present-cell-bg-color: theme('colors.cyan.400');
+  --correct-cell-bg-color: theme('colors.orange.500');
+  --present-cell-bg-color: theme('colors.cyan.500');
+}
+
+html {
+  background: var(--luomor-canvas);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background-color: var(--luomor-canvas);
+  background-image: radial-gradient(
+    circle at 50% -12rem,
+    rgba(103, 80, 201, 0.14),
+    transparent 32rem
+  );
+  background-attachment: fixed;
+  color: var(--luomor-ink);
+  font-family: 'Avenir Next', 'Nunito', 'Segoe UI', 'Helvetica Neue', Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+[role='switch'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role='switch']:focus-visible {
+  outline: 3px solid rgba(103, 80, 201, 0.35);
+  outline-offset: 3px;
+}
+
+.game-app {
+  min-height: 100vh;
+}
+
+.game-main {
+  max-width: 38rem;
+}
+
+.game-board {
+  padding-top: 0.5rem;
+}
+
+.game-cell {
+  border-radius: 10px;
+  background-color: var(--default-cell-bg-color);
+  border-color: var(--default-cell-border-color);
+  color: var(--default-cell-text-color);
+  box-shadow: inset 0 -2px 0 rgba(41, 36, 63, 0.05),
+    0 3px 10px rgba(41, 36, 63, 0.035);
+}
+
+.game-cell.filled {
+  border-color: var(--luomor-primary);
+  box-shadow: 0 0 0 1px rgba(103, 80, 201, 0.1),
+    inset 0 -2px 0 rgba(41, 36, 63, 0.05);
+}
+
+.game-cell.absent {
+  border-color: var(--absent-cell-bg-color);
+  background-color: var(--absent-cell-bg-color);
+  color: #fff;
+}
+
+.game-cell.correct {
+  border-color: var(--correct-cell-bg-color);
+  background-color: var(--correct-cell-bg-color);
+  color: #fff;
+}
+
+.game-cell.present {
+  border-color: var(--present-cell-bg-color);
+  background-color: var(--present-cell-bg-color);
+  color: #fff;
+}
+
+.game-key {
+  border: 0;
+  border-radius: 8px;
+  background: var(--luomor-soft);
+  color: var(--luomor-ink);
+  box-shadow: inset 0 -2px 0 rgba(80, 59, 169, 0.15),
+    0 2px 5px rgba(41, 36, 63, 0.04);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.game-key:not([data-status]):hover {
+  background: #e2daf2;
+  box-shadow: inset 0 -2px 0 rgba(80, 59, 169, 0.2),
+    0 3px 8px rgba(41, 36, 63, 0.08);
+}
+
+.game-key:not([data-status]):active {
+  transform: translateY(1px);
+}
+
+.game-key[data-status='absent'] {
+  background: var(--absent-cell-bg-color);
+  color: #fff;
+  box-shadow: none;
+}
+
+.game-key[data-status='correct'] {
+  background: var(--correct-cell-bg-color);
+  color: #fff;
+  box-shadow: none;
+}
+
+.game-key[data-status='present'] {
+  background: var(--present-cell-bg-color);
+  color: #fff;
+  box-shadow: none;
+}
+
+.modal-overlay {
+  background: rgba(41, 36, 63, 0.5) !important;
+  backdrop-filter: blur(7px);
+}
+
+.modal-panel {
+  position: relative;
+  border: 1px solid var(--luomor-line);
+  border-radius: 20px !important;
+  background: var(--luomor-surface) !important;
+  box-shadow: 0 24px 70px rgba(41, 36, 63, 0.24) !important;
+}
+
+.modal-title {
+  color: var(--luomor-ink) !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+}
+
+.modal-panel p {
+  line-height: 1.6;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--luomor-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--luomor-soft);
+  color: var(--luomor-primary);
+}
+
+.primary-button {
+  border-radius: 10px !important;
+  background: var(--luomor-primary) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 5px 14px rgba(103, 80, 201, 0.2) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dark .primary-button {
+  color: #29243f !important;
+}
+
+.primary-button:hover {
+  background: var(--luomor-primary-deep) !important;
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+.stat-value {
+  color: var(--luomor-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.stat-label {
+  margin-top: 0.3rem;
+  color: var(--luomor-muted);
+  line-height: 1.35;
+}
+
+.histogram-track {
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--luomor-soft);
+}
+
+.histogram-bar {
+  background: var(--luomor-primary) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .histogram-bar {
+  color: #29243f !important;
+}
+
+.settings-group {
+  border-color: var(--luomor-line);
+}
+
+.settings-toggle {
+  border: 0;
+  background: #d9d3e3;
+}
+
+.dark .settings-toggle {
+  background: #514567;
+}
+
+.settings-toggle[aria-checked='true'] {
+  background: var(--luomor-primary);
+}
+
+.settings-toggle-knob {
+  box-shadow: 0 2px 5px rgba(41, 36, 63, 0.18);
+}
+
+.luomor-alert {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(41, 36, 63, 0.2) !important;
+}
+
+.luomor-alert-success {
+  background: #6750c9 !important;
+}
+
+.luomor-alert-error {
+  background: #b34f68 !important;
 }
 
 .cell-fill-animation {

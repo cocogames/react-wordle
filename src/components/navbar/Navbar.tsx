@@ -18,24 +18,40 @@ export const Navbar = ({
 }: Props) => {
   return (
     <div className="navbar">
-      <div className="navbar-content px-5">
-        <InformationCircleIcon
-          className="h-6 w-6 mr-2 cursor-pointer dark:stroke-white"
+      <div className="navbar-content px-4 sm:px-5">
+        <button
+          type="button"
+          className="nav-icon"
+          aria-label="How to play"
           onClick={() => setIsInfoModalOpen(true)}
-        />
-        <p className="text-xl ml-2.5 font-bold dark:text-white">{GAME_TITLE}</p>
+        >
+          <InformationCircleIcon className="h-6 w-6" />
+        </button>
+        <h1 className="navbar-brand">
+          <span className="brand-seal" aria-hidden="true">
+            L
+          </span>
+          <span>{GAME_TITLE}</span>
+        </h1>
         <div className="right-icons">
-          <ChartBarIcon
-            className="h-6 w-6 mr-3 cursor-pointer dark:stroke-white"
+          <button
+            type="button"
+            className="nav-icon"
+            aria-label="Statistics"
             onClick={() => setIsStatsModalOpen(true)}
-          />
-          <CogIcon
-            className="h-6 w-6 mr-3 cursor-pointer dark:stroke-white"
+          >
+            <ChartBarIcon className="h-6 w-6" />
+          </button>
+          <button
+            type="button"
+            className="nav-icon"
+            aria-label="Settings"
             onClick={() => setIsSettingsModalOpen(true)}
-          />
+          >
+            <CogIcon className="h-6 w-6" />
+          </button>
         </div>
       </div>
-      <hr></hr>
     </div>
   )
 }

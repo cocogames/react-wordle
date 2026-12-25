@@ -16,10 +16,10 @@ export const Alert = ({
   topMost = false,
 }: Props) => {
   const classes = classNames(
-    'fixed z-20 top-14 left-1/2 transform -translate-x-1/2 max-w-sm shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden',
+    'luomor-alert fixed z-20 top-20 left-1/2 transform -translate-x-1/2 max-w-sm pointer-events-auto overflow-hidden',
     {
-      'bg-rose-500 text-white': variant === 'error',
-      'bg-blue-500 text-white': variant === 'success',
+      'luomor-alert-error text-white': variant === 'error',
+      'luomor-alert-success text-white': variant === 'success',
     }
   )
 
@@ -35,7 +35,7 @@ export const Alert = ({
       leaveTo="opacity-0"
     >
       <div className={classes}>
-        <div className="p-2">
+        <div className="px-4 py-2.5">
           <p className="text-sm text-center font-medium">{message}</p>
         </div>
       </div>
