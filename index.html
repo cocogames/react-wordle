@@ -2,67 +2,142 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="%REACT_APP_GAME_DESCRIPTION%" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="theme-color" content="#6750c9" />
+    <meta
+      name="description"
+      content="Play Reactle, a free daily English word puzzle. Guess the five-letter word in six tries, use color clues, and track your statistics in the browser."
+    />
+    <meta name="application-name" content="Reactle" />
+    <meta name="apple-mobile-web-app-title" content="Reactle" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://wordle-en.luomor.com/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://wordle-en.luomor.com/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://wordle-en.luomor.com/"
+    />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>%REACT_APP_GAME_NAME%</title>
+    <title>Reactle – Daily English Word Puzzle</title>
 
-    <!-- SEO Meta Tags -->
-    <meta name="keywords" content="wordle, word game, daily word puzzle, word guessing game, five letter word" />
-    <meta name="author" content="React Wordle" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://wordle-en.luomor.com/" />
-    <meta property="og:title" content="%REACT_APP_GAME_NAME%" />
-    <meta property="og:description" content="%REACT_APP_GAME_DESCRIPTION%" />
-    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    <meta property="og:title" content="Reactle – Daily English Word Puzzle" />
+    <meta
+      property="og:description"
+      content="Guess a five-letter English word in six tries. Use the color clues, track your statistics, and return for a new puzzle every day."
+    />
+    <meta
+      property="og:image"
+      content="https://wordle-en.luomor.com/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="%REACT_APP_GAME_NAME%" />
+    <meta
+      property="og:image:alt"
+      content="Reactle, a daily English word puzzle with five colorful letter tiles"
+    />
+    <meta property="og:site_name" content="Reactle" />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="%REACT_APP_GAME_NAME%" />
-    <meta name="twitter:description" content="%REACT_APP_GAME_DESCRIPTION%" />
-    <meta name="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+    <meta name="twitter:url" content="https://wordle-en.luomor.com/" />
+    <meta name="twitter:title" content="Reactle – Daily English Word Puzzle" />
+    <meta
+      name="twitter:description"
+      content="Guess a five-letter English word in six tries. Use the color clues, track your statistics, and return for a new puzzle every day."
+    />
+    <meta
+      name="twitter:image"
+      content="https://wordle-en.luomor.com/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Reactle, a daily English word puzzle with five colorful letter tiles"
+    />
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://wordle-en.luomor.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "@id": "https://wordle-en.luomor.com/#game",
+            "name": "Reactle",
+            "alternateName": "English Wordle",
+            "url": "https://wordle-en.luomor.com/",
+            "description": "A free browser-based English word game. Guess the five-letter word in six tries using color clues, with a new puzzle every day.",
+            "image": "https://wordle-en.luomor.com/og-image.png",
+            "inLanguage": "en",
+            "genre": ["Word game", "Puzzle game"],
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "playMode": "SinglePlayer",
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://wordle-en.luomor.com/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What do the tile colors mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Teal means a letter is in the correct spot, gold means it is in the word but in another spot, and gray means it is not in the word. In High Contrast Mode, correct and present letters use orange and cyan instead."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I play with a physical keyboard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Type letters, press Backspace to delete, and press Enter to submit a guess."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often is there a new puzzle?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A new puzzle is available every day. The Statistics dialog shows a countdown to the next word after a completed game."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my progress and statistics saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your current puzzle, settings, and statistics are stored in this browser's local storage. Clearing this site's browser data can reset them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Hard Mode do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hard Mode requires later guesses to use the hints revealed by earlier guesses. You can enable it in Settings before your first guess."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
-    <% if (process.env.NODE_ENV === 'production' && process.env.REACT_APP_GOOGLE_MEASUREMENT_ID != null) { %>
-      <!-- Global site tag (gtag.js) - Google Analytics -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=%REACT_APP_GOOGLE_MEASUREMENT_ID%"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', '%REACT_APP_GOOGLE_MEASUREMENT_ID%');
-      </script>
-    <% } %>
-    <% if (process.env.NODE_ENV === 'production' && process.env.REACT_APP_PLAUSIBLE_DOMAIN != null) { %>
-      <!-- Plausible Analytics -->
-      <script defer data-domain="%REACT_APP_PLAUSIBLE_DOMAIN%" src="https://plausible.io/js/plausible.js"></script>
-    <% } %>
     <!-- 广告 & 统计脚本 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6096731848877113" crossorigin="anonymous"></script>
   <script async src="https://fundingchoicesmessages.google.com/i/pub-6096731848877113?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
@@ -124,8 +199,16 @@ window.__h82AlnkH6D91__("WyJwdWItNjA5NjczMTg0ODg3NzExMyIsW251bGwsbnVsbCxudWxsLCJ
   </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <main>
+        <h1>Reactle – Daily English Word Puzzle</h1>
+        <p>
+          Enable JavaScript to play this five-letter word game in your browser.
+        </p>
+      </main>
+    </noscript>
     <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

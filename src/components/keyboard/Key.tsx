@@ -48,6 +48,21 @@ export const Key = ({
     height: '58px',
   }
 
+  const statusLabel =
+    status === 'correct'
+      ? ', correct spot'
+      : status === 'present'
+      ? ', in the word but wrong spot'
+      : status === 'absent'
+      ? ', not in the word'
+      : ''
+  const keyLabel =
+    value === 'ENTER'
+      ? 'Submit guess'
+      : value === 'DELETE'
+      ? 'Delete last letter'
+      : `Letter ${value}${statusLabel}`
+
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     onClick(value)
     event.currentTarget.blur()
@@ -55,9 +70,11 @@ export const Key = ({
 
   return (
     <button
+      type="button"
       style={styles}
       className={classes}
       data-status={status}
+      aria-label={keyLabel}
       onClick={handleClick}
     >
       {children || value}

@@ -70,9 +70,29 @@ a,
 
 button:focus-visible,
 a:focus-visible,
+summary:focus-visible,
 [role='switch']:focus-visible {
   outline: 3px solid rgba(103, 80, 201, 0.35);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 40;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: var(--luomor-primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(41, 36, 63, 0.2);
+  transform: translate(-50%, -200%);
+}
+
+.skip-link:focus {
+  color: #fff;
+  transform: translate(-50%, 0);
 }
 
 .game-app {
@@ -166,6 +186,8 @@ a:focus-visible,
 
 .modal-panel {
   position: relative;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   border: 1px solid var(--luomor-line);
   border-radius: 20px !important;
   background: var(--luomor-surface) !important;
@@ -181,6 +203,83 @@ a:focus-visible,
 
 .modal-panel p {
   line-height: 1.6;
+}
+
+.info-content {
+  text-align: left;
+}
+
+.info-heading {
+  margin: 0 0 0.65rem;
+  color: var(--luomor-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.info-section {
+  margin-top: 1.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--luomor-line);
+}
+
+.info-example {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.info-example-row .game-cell {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.75rem;
+}
+
+.info-faq details {
+  border-bottom: 1px solid var(--luomor-line);
+}
+
+.info-faq details:last-child {
+  border-bottom: 0;
+}
+
+.info-faq summary {
+  padding: 0.85rem 0.25rem;
+  color: var(--luomor-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.info-faq summary::marker {
+  color: var(--luomor-primary);
+}
+
+.info-faq details p {
+  margin: 0;
+  padding: 0 0.25rem 0.9rem;
+  color: var(--luomor-muted);
+  font-size: 0.875rem;
+}
+
+.info-source {
+  margin: 1.4rem 0 0;
+}
+
+.info-source a {
+  color: var(--luomor-primary);
+}
+
+@media (min-width: 640px) {
+  .modal-panel {
+    max-height: calc(100vh - 4rem);
+  }
+
+  .info-example-row .game-cell {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 2.25rem;
+  }
 }
 
 .modal-close {

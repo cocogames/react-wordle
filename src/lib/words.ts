@@ -61,14 +61,14 @@ export const unicodeLength = (word: string) => {
 }
 
 export const localeAwareLowerCase = (text: string) => {
-  return process.env.REACT_APP_LOCALE_STRING
-    ? text.toLocaleLowerCase(process.env.REACT_APP_LOCALE_STRING)
+  return import.meta.env.VITE_LOCALE_STRING
+    ? text.toLocaleLowerCase(import.meta.env.VITE_LOCALE_STRING)
     : text.toLowerCase()
 }
 
 export const localeAwareUpperCase = (text: string) => {
-  return process.env.REACT_APP_LOCALE_STRING
-    ? text.toLocaleUpperCase(process.env.REACT_APP_LOCALE_STRING)
+  return import.meta.env.VITE_LOCALE_STRING
+    ? text.toLocaleUpperCase(import.meta.env.VITE_LOCALE_STRING)
     : text.toUpperCase()
 }
 

@@ -5,14 +5,19 @@ import { unicodeSplit } from '../../lib/words'
 type Props = {
   guess: string
   isRevealing?: boolean
+  rowIndex: number
 }
 
-export const CompletedRow = ({ guess, isRevealing }: Props) => {
+export const CompletedRow = ({ guess, isRevealing, rowIndex }: Props) => {
   const statuses = getGuessStatuses(guess)
   const splitGuess = unicodeSplit(guess)
 
   return (
-    <div className="flex justify-center mb-1">
+    <div
+      className="flex justify-center mb-1"
+      role="row"
+      aria-rowindex={rowIndex}
+    >
       {splitGuess.map((letter, i) => (
         <Cell
           key={i}
@@ -20,6 +25,7 @@ export const CompletedRow = ({ guess, isRevealing }: Props) => {
           status={statuses[i]}
           position={i}
           isRevealing={isRevealing}
+          isGridCell
           isCompleted
         />
       ))}

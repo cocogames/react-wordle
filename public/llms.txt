@@ -1,0 +1,37 @@
+# Reactle
+
+> Reactle is a free, browser-based English word game. Guess a five-letter word in six tries using color clues. A new puzzle is available every day.
+
+Canonical URL: https://wordle-en.luomor.com/
+Language: English
+Game type: Single-player word puzzle
+
+## Rules
+
+- Enter a valid five-letter English word.
+- Submit the guess with Enter.
+- Use six guesses at most.
+- Teal marks a letter in the correct spot.
+- Gold marks a letter that is in the word but in another spot.
+- Gray marks a letter that is not in the word.
+- High Contrast Mode uses orange for correct letters and cyan for present letters.
+
+## Controls and settings
+
+- Type with a physical keyboard or use the on-screen keyboard.
+- Backspace deletes the last letter.
+- Enter submits a guess.
+- Hard Mode requires later guesses to use hints revealed by earlier guesses.
+- Dark Mode and High Contrast Mode are available in Settings.
+
+## Progress and source
+
+- Current puzzle progress, settings, and statistics are stored in the browser's local storage.
+- The Statistics dialog includes a countdown to the next word after a completed game.
+- Reactle is based on the open-source React Wordle project: https://github.com/cwackerfuss/react-wordle
+
+## Machine-readable resources
+
+- Sitemap: https://wordle-en.luomor.com/sitemap.xml
+- Robots policy: https://wordle-en.luomor.com/robots.txt
+- Web app manifest: https://wordle-en.luomor.com/manifest.json

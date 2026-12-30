@@ -9,6 +9,7 @@ type Props = {
   isRevealing?: boolean
   isCompleted?: boolean
   position?: number
+  isGridCell?: boolean
 }
 
 export const Cell = ({
@@ -17,6 +18,7 @@ export const Cell = ({
   isRevealing,
   isCompleted,
   position = 0,
+  isGridCell = false,
 }: Props) => {
   const isFilled = value && !isCompleted
   const shouldReveal = isRevealing && isCompleted
@@ -45,8 +47,24 @@ export const Cell = ({
     }
   )
 
+  const statusLabel =
+    status === 'correct'
+      ? ', correct spot'
+      : status === 'present'
+      ? ', in the word but wrong spot'
+      : status === 'absent'
+      ? ', not in the word'
+      : ''
+  const cellLabel = `${value ? `Letter ${value}` : 'Empty'}${statusLabel}`
+
   return (
-    <div className={classes} style={{ animationDelay }}>
+    <div
+      className={classes}
+      style={{ animationDelay }}
+      role={isGridCell ? 'gridcell' : undefined}
+      aria-label={isGridCell ? cellLabel : undefined}
+      aria-colindex={isGridCell ? position + 1 : undefined}
+    >
       <div className="letter-container" style={{ animationDelay }}>
         {value}
       </div>

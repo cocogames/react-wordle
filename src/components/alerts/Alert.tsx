@@ -34,7 +34,12 @@ export const Alert = ({
       leaveFrom="opacity-100"
       leaveTo="opacity-0"
     >
-      <div className={classes}>
+      <div
+        className={classes}
+        role={variant === 'error' ? 'alert' : 'status'}
+        aria-live={variant === 'error' ? 'assertive' : 'polite'}
+        aria-atomic="true"
+      >
         <div className="px-4 py-2.5">
           <p className="text-sm text-center font-medium">{message}</p>
         </div>

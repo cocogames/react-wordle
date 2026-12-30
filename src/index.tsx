@@ -5,6 +5,40 @@ import App from './App'
 import reportWebVitals from './reportWebVitals'
 import { AlertProvider } from './context/AlertContext'
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[]
+  }
+}
+
+if (import.meta.env.PROD) {
+  const googleMeasurementId = import.meta.env.VITE_GOOGLE_MEASUREMENT_ID
+  if (googleMeasurementId) {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+      googleMeasurementId
+    )}`
+    document.head.appendChild(script)
+
+    window.dataLayer = window.dataLayer || []
+    const gtag = function (..._args: unknown[]) {
+      window.dataLayer?.push(arguments)
+    }
+    gtag('js', new Date())
+    gtag('config', googleMeasurementId)
+  }
+
+  const plausibleDomain = import.meta.env.VITE_PLAUSIBLE_DOMAIN
+  if (plausibleDomain) {
+    const script = document.createElement('script')
+    script.defer = true
+    script.dataset.domain = plausibleDomain
+    script.src = 'https://plausible.io/js/plausible.js'
+    document.head.appendChild(script)
+  }
+}
+
 ReactDOM.render(
   <React.StrictMode>
     <AlertProvider>

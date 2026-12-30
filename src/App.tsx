@@ -242,55 +242,78 @@ function App() {
 
   return (
     <div className="game-app h-screen flex flex-col">
+      <a className="skip-link" href="#wordle-game">
+        Skip to game
+      </a>
       <Navbar
         setIsInfoModalOpen={setIsInfoModalOpen}
         setIsStatsModalOpen={setIsStatsModalOpen}
         setIsSettingsModalOpen={setIsSettingsModalOpen}
       />
-      <div className="game-main pt-3 px-2 pb-8 w-full mx-auto sm:px-6 flex flex-col grow">
-        <div className="game-board pb-6 grow">
+      <main
+        id="wordle-game"
+        className="game-main pt-3 px-2 pb-8 w-full mx-auto sm:px-6 flex flex-col grow"
+        tabIndex={-1}
+      >
+        <section
+          className="game-board pb-6 grow"
+          aria-labelledby="puzzle-heading"
+        >
+          <h2 id="puzzle-heading" className="sr-only">
+            Daily five-letter word puzzle
+          </h2>
+          <p id="game-instructions" className="sr-only">
+            Enter a five-letter English word and submit it with Enter. You have
+            six guesses. Open How to play for examples and answers to common
+            questions.
+          </p>
           <Grid
             guesses={guesses}
             currentGuess={currentGuess}
             isRevealing={isRevealing}
             currentRowClassName={currentRowClass}
           />
-        </div>
-        <Keyboard
-          onChar={onChar}
-          onDelete={onDelete}
-          onEnter={onEnter}
-          guesses={guesses}
-          isRevealing={isRevealing}
-        />
-        <InfoModal
-          isOpen={isInfoModalOpen}
-          handleClose={() => setIsInfoModalOpen(false)}
-        />
-        <StatsModal
-          isOpen={isStatsModalOpen}
-          handleClose={() => setIsStatsModalOpen(false)}
-          guesses={guesses}
-          gameStats={stats}
-          isGameLost={isGameLost}
-          isGameWon={isGameWon}
-          handleShare={() => showSuccessAlert(GAME_COPIED_MESSAGE)}
-          isHardMode={isHardMode}
-          isDarkMode={isDarkMode}
-          isHighContrastMode={isHighContrastMode}
-        />
-        <SettingsModal
-          isOpen={isSettingsModalOpen}
-          handleClose={() => setIsSettingsModalOpen(false)}
-          isHardMode={isHardMode}
-          handleHardMode={handleHardMode}
-          isDarkMode={isDarkMode}
-          handleDarkMode={handleDarkMode}
-          isHighContrastMode={isHighContrastMode}
-          handleHighContrastMode={handleHighContrastMode}
-        />
-        <AlertContainer />
-      </div>
+        </section>
+        <section aria-labelledby="keyboard-heading">
+          <h2 id="keyboard-heading" className="sr-only">
+            Wordle keyboard
+          </h2>
+          <Keyboard
+            onChar={onChar}
+            onDelete={onDelete}
+            onEnter={onEnter}
+            guesses={guesses}
+            isRevealing={isRevealing}
+          />
+        </section>
+      </main>
+      <InfoModal
+        isOpen={isInfoModalOpen}
+        handleClose={() => setIsInfoModalOpen(false)}
+      />
+      <StatsModal
+        isOpen={isStatsModalOpen}
+        handleClose={() => setIsStatsModalOpen(false)}
+        guesses={guesses}
+        gameStats={stats}
+        isGameLost={isGameLost}
+        isGameWon={isGameWon}
+        handleShare={() => showSuccessAlert(GAME_COPIED_MESSAGE)}
+        isHardMode={isHardMode}
+        isDarkMode={isDarkMode}
+        isHighContrastMode={isHighContrastMode}
+      />
+      <SettingsModal
+        isOpen={isSettingsModalOpen}
+        handleClose={() => setIsSettingsModalOpen(false)}
+        isHardMode={isHardMode}
+        handleHardMode={handleHardMode}
+        isDarkMode={isDarkMode}
+        handleDarkMode={handleDarkMode}
+        isHighContrastMode={isHighContrastMode}
+        handleHighContrastMode={handleHighContrastMode}
+      />
+      <AlertContainer />
     </div>
   )
 }
