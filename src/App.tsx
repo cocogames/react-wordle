@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
 import { InfoModal } from './components/modals/InfoModal'
@@ -14,6 +14,7 @@ import {
 } from './constants/settings'
 import {
   isWordInWordList,
+  preloadValidGuesses,
   isWinningWord,
   solution,
   findFirstUnusedReveal,
@@ -41,6 +42,7 @@ function App() {
   const { messages } = useLocale()
   const { showError: showErrorAlert, showSuccess: showSuccessAlert } =
     useAlert()
+  const submitLock = useRef(false)
   const [currentGuess, setCurrentGuess] = useState('')
   const [isGameWon, setIsGameWon] = useState(false)
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false)
@@ -84,6 +86,18 @@ function App() {
       ? localStorage.getItem('gameMode') === 'hard'
       : false
   )
+
+  useEffect(() => {
+    const preload = () => {
+      void preloadValidGuesses()
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(preload, { timeout: 4000 })
+      return () => window.cancelIdleCallback(idleId)
+    }
+    const timeoutId = window.setTimeout(preload, 2000)
+    return () => window.clearTimeout(timeoutId)
+  }, [])
 
   useEffect(() => {
     // if no game state on load,
@@ -158,6 +172,9 @@ function App() {
   }, [isGameWon, isGameLost, showSuccessAlert])
 
   const onChar = (value: string) => {
+    if (submitLock.current) {
+      return
+    }
     if (
       unicodeLength(`${currentGuess}${value}`) <= MAX_WORD_LENGTH &&
       guesses.length < MAX_CHALLENGES &&
@@ -168,74 +185,93 @@ function App() {
   }
 
   const onDelete = () => {
+    if (submitLock.current) {
+      return
+    }
     setCurrentGuess(
       new GraphemeSplitter().splitGraphemes(currentGuess).slice(0, -1).join('')
     )
   }
 
-  const onEnter = () => {
-    if (isGameWon || isGameLost) {
+  const onEnter = async () => {
+    if (submitLock.current || isGameWon || isGameLost) {
       return
     }
 
-    if (!(unicodeLength(currentGuess) === MAX_WORD_LENGTH)) {
+    const guess = currentGuess
+    if (!(unicodeLength(guess) === MAX_WORD_LENGTH)) {
       setCurrentRowClass('jiggle')
       return showErrorAlert(messages.notEnoughLetters, {
         onClose: clearCurrentRowClass,
       })
     }
 
-    if (!isWordInWordList(currentGuess)) {
-      setCurrentRowClass('jiggle')
-      return showErrorAlert(messages.wordNotFound, {
-        onClose: clearCurrentRowClass,
-      })
-    }
-
-    // enforce hard mode - all guesses must contain all previously revealed letters
-    if (isHardMode) {
-      const firstMissingReveal = findFirstUnusedReveal(currentGuess, guesses, {
-        wrongSpot: messages.wrongSpot,
-        notContained: messages.notContained,
-      })
-      if (firstMissingReveal) {
+    submitLock.current = true
+    try {
+      let isValid: boolean
+      try {
+        isValid = await isWordInWordList(guess)
+      } catch {
         setCurrentRowClass('jiggle')
-        return showErrorAlert(firstMissingReveal, {
+        return showErrorAlert(messages.validationUnavailable, {
           onClose: clearCurrentRowClass,
         })
       }
-    }
 
-    setIsRevealing(true)
-    // turn this back off after all
-    // chars have been revealed
-    setTimeout(() => {
-      setIsRevealing(false)
-    }, REVEAL_TIME_MS * MAX_WORD_LENGTH)
-
-    const winningWord = isWinningWord(currentGuess)
-
-    if (
-      unicodeLength(currentGuess) === MAX_WORD_LENGTH &&
-      guesses.length < MAX_CHALLENGES &&
-      !isGameWon
-    ) {
-      setGuesses([...guesses, currentGuess])
-      setCurrentGuess('')
-
-      if (winningWord) {
-        setStats(addStatsForCompletedGame(stats, guesses.length))
-        return setIsGameWon(true)
-      }
-
-      if (guesses.length === MAX_CHALLENGES - 1) {
-        setStats(addStatsForCompletedGame(stats, guesses.length + 1))
-        setIsGameLost(true)
-        showErrorAlert(messages.correctWord(solution), {
-          persist: true,
-          delayMs: REVEAL_TIME_MS * MAX_WORD_LENGTH + 1,
+      if (!isValid) {
+        setCurrentRowClass('jiggle')
+        return showErrorAlert(messages.wordNotFound, {
+          onClose: clearCurrentRowClass,
         })
       }
+
+      // enforce hard mode - all guesses must contain all previously revealed letters
+      if (isHardMode) {
+        const firstMissingReveal = findFirstUnusedReveal(guess, guesses, {
+          wrongSpot: messages.wrongSpot,
+          notContained: messages.notContained,
+        })
+        if (firstMissingReveal) {
+          setCurrentRowClass('jiggle')
+          return showErrorAlert(firstMissingReveal, {
+            onClose: clearCurrentRowClass,
+          })
+        }
+      }
+
+      setIsRevealing(true)
+      // turn this back off after all
+      // chars have been revealed
+      setTimeout(() => {
+        setIsRevealing(false)
+      }, REVEAL_TIME_MS * MAX_WORD_LENGTH)
+
+      const winningWord = isWinningWord(guess)
+
+      if (
+        unicodeLength(guess) === MAX_WORD_LENGTH &&
+        guesses.length < MAX_CHALLENGES &&
+        !isGameWon
+      ) {
+        setGuesses([...guesses, guess])
+        setCurrentGuess('')
+
+        if (winningWord) {
+          setStats(addStatsForCompletedGame(stats, guesses.length))
+          return setIsGameWon(true)
+        }
+
+        if (guesses.length === MAX_CHALLENGES - 1) {
+          setStats(addStatsForCompletedGame(stats, guesses.length + 1))
+          setIsGameLost(true)
+          showErrorAlert(messages.correctWord(solution), {
+            persist: true,
+            delayMs: REVEAL_TIME_MS * MAX_WORD_LENGTH + 1,
+          })
+        }
+      }
+    } finally {
+      submitLock.current = false
     }
   }
 

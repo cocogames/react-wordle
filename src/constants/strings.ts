@@ -44,6 +44,7 @@ export const dictionaries = {
     gameCopied: 'Game copied to clipboard',
     notEnoughLetters: 'Not enough letters',
     wordNotFound: 'Word not found',
+    validationUnavailable: 'Could not check the word. Please try again.',
     hardModeAlert: 'Hard Mode can only be enabled at the start!',
     correctWord: (solution: string) => `The word was ${solution}`,
     wrongSpot: (letter: string, position: number) =>
@@ -147,6 +148,7 @@ export const dictionaries = {
     gameCopied: '成绩已复制到剪贴板',
     notEnoughLetters: '字母数量不足',
     wordNotFound: '单词不在词库中',
+    validationUnavailable: '暂时无法检查单词，请重试。',
     hardModeAlert: '只能在首次猜测前开启困难模式！',
     correctWord: (solution: string) => `正确答案是 ${solution}`,
     wrongSpot: (letter: string, position: number) =>

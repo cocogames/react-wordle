@@ -1,19 +1,32 @@
 import { WORDS } from '../constants/wordlist'
-import { VALID_GUESSES } from '../constants/validGuesses'
 import { dictionaries } from '../constants/strings'
 import { getGuessStatuses } from './statuses'
 import { default as GraphemeSplitter } from 'grapheme-splitter'
 
+const ANSWER_WORD_SET = new Set(WORDS)
+let validGuessPromise: Promise<Set<string>> | undefined
+
+export const preloadValidGuesses = () => {
+  if (!validGuessPromise) {
+    validGuessPromise = import('../constants/validGuesses').then(
+      ({ VALID_GUESSES }) => new Set(VALID_GUESSES)
+    )
+  }
+  return validGuessPromise
+}
+
+export const isWordInWordList = async (word: string) => {
+  const normalizedWord = localeAwareLowerCase(word)
+  if (ANSWER_WORD_SET.has(normalizedWord)) {
+    return true
+  }
+  const validGuesses = await preloadValidGuesses()
+  return validGuesses.has(normalizedWord)
+}
+
 type RevealMessages = {
   wrongSpot: (letter: string, position: number) => string
   notContained: (letter: string) => string
-}
-
-export const isWordInWordList = (word: string) => {
-  return (
-    WORDS.includes(localeAwareLowerCase(word)) ||
-    VALID_GUESSES.includes(localeAwareLowerCase(word))
-  )
 }
 
 export const isWinningWord = (word: string) => {
