@@ -1,8 +1,8 @@
 import { getStatuses } from '../../lib/statuses'
 import { Key } from './Key'
 import { useEffect } from 'react'
-import { ENTER_TEXT, DELETE_TEXT } from '../../constants/strings'
 import { localeAwareUpperCase } from '../../lib/words'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   onChar: (value: string) => void
@@ -19,6 +19,7 @@ export const Keyboard = ({
   guesses,
   isRevealing,
 }: Props) => {
+  const { messages } = useLocale()
   const charStatuses = getStatuses(guesses)
 
   const onClick = (value: string) => {
@@ -39,7 +40,6 @@ export const Keyboard = ({
         onDelete()
       } else {
         const key = localeAwareUpperCase(e.key)
-        // TODO: check this test if the range works with non-english letters
         if (key.length === 1 && key >= 'A' && key <= 'Z') {
           onChar(key)
         }
@@ -52,8 +52,12 @@ export const Keyboard = ({
   }, [onEnter, onDelete, onChar])
 
   return (
-    <div className="game-keyboard" role="group" aria-label="On-screen keyboard">
-      <div className="flex justify-center mb-1">
+    <div
+      className="game-keyboard"
+      role="group"
+      aria-label={messages.onScreenKeyboard}
+    >
+      <div className="keyboard-row">
         {['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'].map((key) => (
           <Key
             value={key}
@@ -64,7 +68,7 @@ export const Keyboard = ({
           />
         ))}
       </div>
-      <div className="flex justify-center mb-1">
+      <div className="keyboard-row">
         {['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'].map((key) => (
           <Key
             value={key}
@@ -75,9 +79,9 @@ export const Keyboard = ({
           />
         ))}
       </div>
-      <div className="flex justify-center">
+      <div className="keyboard-row">
         <Key width={65.4} value="ENTER" onClick={onClick}>
-          {ENTER_TEXT}
+          {messages.enter}
         </Key>
         {['Z', 'X', 'C', 'V', 'B', 'N', 'M'].map((key) => (
           <Key
@@ -89,7 +93,7 @@ export const Keyboard = ({
           />
         ))}
         <Key width={65.4} value="DELETE" onClick={onClick}>
-          {DELETE_TEXT}
+          {messages.delete}
         </Key>
       </div>
     </div>

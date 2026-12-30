@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import classnames from 'classnames'
 import { CharStatus } from '../../lib/statuses'
 import { MAX_WORD_LENGTH, REVEAL_TIME_MS } from '../../constants/settings'
-import { getStoredIsHighContrastMode } from '../../lib/localStorage'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   children?: ReactNode
@@ -21,26 +21,12 @@ export const Key = ({
   onClick,
   isRevealing,
 }: Props) => {
+  const { messages } = useLocale()
   const keyDelayMs = REVEAL_TIME_MS * MAX_WORD_LENGTH
-  const isHighContrast = getStoredIsHighContrastMode()
 
-  const classes = classnames(
-    'game-key flex items-center justify-center rounded mx-0.5 text-xs font-bold cursor-pointer select-none dark:text-white',
-    {
-      'transition ease-in-out': isRevealing,
-      'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 active:bg-slate-400':
-        !status,
-      'bg-slate-400 dark:bg-slate-800 text-white': status === 'absent',
-      'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white':
-        status === 'correct' && isHighContrast,
-      'bg-cyan-500 hover:bg-cyan-600 active:bg-cyan-700 text-white':
-        status === 'present' && isHighContrast,
-      'bg-green-500 hover:bg-green-600 active:bg-green-700 text-white':
-        status === 'correct' && !isHighContrast,
-      'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white':
-        status === 'present' && !isHighContrast,
-    }
-  )
+  const classes = classnames('game-key', {
+    revealing: isRevealing,
+  })
 
   const styles = {
     transitionDelay: isRevealing ? `${keyDelayMs}ms` : 'unset',
@@ -50,18 +36,18 @@ export const Key = ({
 
   const statusLabel =
     status === 'correct'
-      ? ', correct spot'
+      ? messages.correctSpot
       : status === 'present'
-      ? ', in the word but wrong spot'
+      ? messages.presentSpot
       : status === 'absent'
-      ? ', not in the word'
+      ? messages.absentSpot
       : ''
   const keyLabel =
     value === 'ENTER'
-      ? 'Submit guess'
+      ? messages.submitGuess
       : value === 'DELETE'
-      ? 'Delete last letter'
-      : `Letter ${value}${statusLabel}`
+      ? messages.deleteLastLetter
+      : `${messages.letter(value)}${statusLabel}`
 
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     onClick(value)
@@ -74,6 +60,9 @@ export const Key = ({
       style={styles}
       className={classes}
       data-status={status}
+      data-action={
+        value === 'ENTER' ? 'enter' : value === 'DELETE' ? 'delete' : undefined
+      }
       aria-label={keyLabel}
       onClick={handleClick}
     >

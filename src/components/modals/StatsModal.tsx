@@ -5,12 +5,7 @@ import { GameStats } from '../../lib/localStorage'
 import { shareStatus } from '../../lib/share'
 import { tomorrow } from '../../lib/words'
 import { BaseModal } from './BaseModal'
-import {
-  STATISTICS_TITLE,
-  GUESS_DISTRIBUTION_TEXT,
-  NEW_WORD_TEXT,
-  SHARE_TEXT,
-} from '../../constants/strings'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   isOpen: boolean
@@ -37,53 +32,45 @@ export const StatsModal = ({
   isDarkMode,
   isHighContrastMode,
 }: Props) => {
-  if (gameStats.totalGames <= 0) {
-    return (
-      <BaseModal
-        title={STATISTICS_TITLE}
-        isOpen={isOpen}
-        handleClose={handleClose}
-      >
-        <StatBar gameStats={gameStats} />
-      </BaseModal>
-    )
-  }
+  const { messages } = useLocale()
+
   return (
     <BaseModal
-      title={STATISTICS_TITLE}
+      title={messages.statistics}
       isOpen={isOpen}
       handleClose={handleClose}
     >
       <StatBar gameStats={gameStats} />
-      <h3 className="mt-5 text-base leading-6 font-semibold text-gray-900 dark:text-gray-100">
-        {GUESS_DISTRIBUTION_TEXT}
-      </h3>
-      <Histogram gameStats={gameStats} />
+      {gameStats.totalGames <= 0 ? (
+        <p className="stats-empty">{messages.noStats}</p>
+      ) : (
+        <>
+          <h3 className="stats-heading">{messages.guessDistribution}</h3>
+          <Histogram gameStats={gameStats} />
+        </>
+      )}
       {(isGameLost || isGameWon) && (
-        <div className="mt-5 sm:mt-6 columns-2 dark:text-white">
-          <div>
-            <h4>{NEW_WORD_TEXT}</h4>
-            <Countdown
-              className="text-lg font-medium text-gray-900 dark:text-gray-100"
-              date={tomorrow}
-              daysInHours={true}
-            />
+        <div className="stats-actions">
+          <div className="next-word">
+            <h4>{messages.newWordIn}</h4>
+            <Countdown date={tomorrow} daysInHours={true} />
           </div>
           <button
             type="button"
-            className="primary-button mt-2 w-full rounded-md border border-transparent px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:text-sm"
+            className="primary-button"
             onClick={() => {
               shareStatus(
                 guesses,
                 isGameLost,
                 isHardMode,
                 isDarkMode,
-                isHighContrastMode
+                isHighContrastMode,
+                messages.gameTitle
               )
               handleShare()
             }}
           >
-            {SHARE_TEXT}
+            {messages.share}
           </button>
         </div>
       )}

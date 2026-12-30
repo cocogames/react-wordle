@@ -4,14 +4,7 @@ import { Keyboard } from './components/keyboard/Keyboard'
 import { InfoModal } from './components/modals/InfoModal'
 import { StatsModal } from './components/modals/StatsModal'
 import { SettingsModal } from './components/modals/SettingsModal'
-import {
-  WIN_MESSAGES,
-  GAME_COPIED_MESSAGE,
-  NOT_ENOUGH_LETTERS_MESSAGE,
-  WORD_NOT_FOUND_MESSAGE,
-  CORRECT_WORD_MESSAGE,
-  HARD_MODE_ALERT_MESSAGE,
-} from './constants/strings'
+import { useLocale } from './context/LocaleContext'
 import {
   MAX_WORD_LENGTH,
   MAX_CHALLENGES,
@@ -45,6 +38,7 @@ function App() {
     '(prefers-color-scheme: dark)'
   ).matches
 
+  const { messages } = useLocale()
   const { showError: showErrorAlert, showSuccess: showSuccessAlert } =
     useAlert()
   const [currentGuess, setCurrentGuess] = useState('')
@@ -76,7 +70,7 @@ function App() {
     }
     if (loaded.guesses.length === MAX_CHALLENGES && !gameWasWon) {
       setIsGameLost(true)
-      showErrorAlert(CORRECT_WORD_MESSAGE(solution), {
+      showErrorAlert(messages.correctWord(solution), {
         persist: true,
       })
     }
@@ -125,7 +119,7 @@ function App() {
       setIsHardMode(isHard)
       localStorage.setItem('gameMode', isHard ? 'hard' : 'normal')
     } else {
-      showErrorAlert(HARD_MODE_ALERT_MESSAGE)
+      showErrorAlert(messages.hardModeAlert)
     }
   }
 
@@ -145,7 +139,9 @@ function App() {
   useEffect(() => {
     if (isGameWon) {
       const winMessage =
-        WIN_MESSAGES[Math.floor(Math.random() * WIN_MESSAGES.length)]
+        messages.winMessages[
+          Math.floor(Math.random() * messages.winMessages.length)
+        ]
       const delayMs = REVEAL_TIME_MS * MAX_WORD_LENGTH
 
       showSuccessAlert(winMessage, {
@@ -184,21 +180,24 @@ function App() {
 
     if (!(unicodeLength(currentGuess) === MAX_WORD_LENGTH)) {
       setCurrentRowClass('jiggle')
-      return showErrorAlert(NOT_ENOUGH_LETTERS_MESSAGE, {
+      return showErrorAlert(messages.notEnoughLetters, {
         onClose: clearCurrentRowClass,
       })
     }
 
     if (!isWordInWordList(currentGuess)) {
       setCurrentRowClass('jiggle')
-      return showErrorAlert(WORD_NOT_FOUND_MESSAGE, {
+      return showErrorAlert(messages.wordNotFound, {
         onClose: clearCurrentRowClass,
       })
     }
 
     // enforce hard mode - all guesses must contain all previously revealed letters
     if (isHardMode) {
-      const firstMissingReveal = findFirstUnusedReveal(currentGuess, guesses)
+      const firstMissingReveal = findFirstUnusedReveal(currentGuess, guesses, {
+        wrongSpot: messages.wrongSpot,
+        notContained: messages.notContained,
+      })
       if (firstMissingReveal) {
         setCurrentRowClass('jiggle')
         return showErrorAlert(firstMissingReveal, {
@@ -232,7 +231,7 @@ function App() {
       if (guesses.length === MAX_CHALLENGES - 1) {
         setStats(addStatsForCompletedGame(stats, guesses.length + 1))
         setIsGameLost(true)
-        showErrorAlert(CORRECT_WORD_MESSAGE(solution), {
+        showErrorAlert(messages.correctWord(solution), {
           persist: true,
           delayMs: REVEAL_TIME_MS * MAX_WORD_LENGTH + 1,
         })
@@ -241,51 +240,54 @@ function App() {
   }
 
   return (
-    <div className="game-app h-screen flex flex-col">
+    <div className="game-app">
       <a className="skip-link" href="#wordle-game">
-        Skip to game
+        {messages.skipToGame}
       </a>
       <Navbar
         setIsInfoModalOpen={setIsInfoModalOpen}
         setIsStatsModalOpen={setIsStatsModalOpen}
         setIsSettingsModalOpen={setIsSettingsModalOpen}
       />
-      <main
-        id="wordle-game"
-        className="game-main pt-3 px-2 pb-8 w-full mx-auto sm:px-6 flex flex-col grow"
-        tabIndex={-1}
-      >
-        <section
-          className="game-board pb-6 grow"
-          aria-labelledby="puzzle-heading"
-        >
-          <h2 id="puzzle-heading" className="sr-only">
-            Daily five-letter word puzzle
-          </h2>
-          <p id="game-instructions" className="sr-only">
-            Enter a five-letter English word and submit it with Enter. You have
-            six guesses. Open How to play for examples and answers to common
-            questions.
-          </p>
-          <Grid
-            guesses={guesses}
-            currentGuess={currentGuess}
-            isRevealing={isRevealing}
-            currentRowClassName={currentRowClass}
-          />
-        </section>
-        <section aria-labelledby="keyboard-heading">
-          <h2 id="keyboard-heading" className="sr-only">
-            Wordle keyboard
-          </h2>
-          <Keyboard
-            onChar={onChar}
-            onDelete={onDelete}
-            onEnter={onEnter}
-            guesses={guesses}
-            isRevealing={isRevealing}
-          />
-        </section>
+      <main id="wordle-game" className="game-main" tabIndex={-1}>
+        <div className="workbench">
+          <section className="game-board" aria-labelledby="puzzle-heading">
+            <div className="board-heading">
+              <div>
+                <h2 id="puzzle-heading">{messages.puzzleHeading}</h2>
+                <p id="game-instructions">{messages.puzzleInstruction}</p>
+              </div>
+              <span className="guess-count">
+                {guesses.length}/{MAX_CHALLENGES} {messages.guessesLabel}
+              </span>
+            </div>
+            <Grid
+              guesses={guesses}
+              currentGuess={currentGuess}
+              isRevealing={isRevealing}
+              currentRowClassName={currentRowClass}
+            />
+          </section>
+          <section
+            className="keyboard-panel"
+            aria-labelledby="keyboard-heading"
+          >
+            <div className="keyboard-header">
+              <h2 id="keyboard-heading">{messages.keyboardHeading}</h2>
+              {isHardMode && (
+                <span className="mode-badge">{messages.hardModeActive}</span>
+              )}
+            </div>
+            <Keyboard
+              onChar={onChar}
+              onDelete={onDelete}
+              onEnter={onEnter}
+              guesses={guesses}
+              isRevealing={isRevealing}
+            />
+            <p className="keyboard-hint">{messages.keyboardHint}</p>
+          </section>
+        </div>
       </main>
       <InfoModal
         isOpen={isInfoModalOpen}
@@ -298,7 +300,7 @@ function App() {
         gameStats={stats}
         isGameLost={isGameLost}
         isGameWon={isGameWon}
-        handleShare={() => showSuccessAlert(GAME_COPIED_MESSAGE)}
+        handleShare={() => showSuccessAlert(messages.gameCopied)}
         isHardMode={isHardMode}
         isDarkMode={isDarkMode}
         isHighContrastMode={isHighContrastMode}

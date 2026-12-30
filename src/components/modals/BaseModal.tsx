@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import { XCircleIcon } from '@heroicons/react/outline'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   title: string
@@ -17,6 +18,8 @@ export const BaseModal = ({
   handleClose,
   wide = false,
 }: Props) => {
+  const { messages } = useLocale()
+
   return (
     <Transition.Root show={isOpen} as={Fragment}>
       <Dialog
@@ -62,7 +65,7 @@ export const BaseModal = ({
                 <button
                   type="button"
                   className="modal-close"
-                  aria-label="Close dialog"
+                  aria-label={messages.closeDialog}
                   onClick={() => handleClose()}
                 >
                   <XCircleIcon className="h-6 w-6" />

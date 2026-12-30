@@ -1,9 +1,6 @@
 import { BaseModal } from './BaseModal'
 import { SettingsToggle } from './SettingsToggle'
-import {
-  HARD_MODE_DESCRIPTION,
-  HIGH_CONTRAST_MODE_DESCRIPTION,
-} from '../../constants/strings'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   isOpen: boolean
@@ -26,25 +23,32 @@ export const SettingsModal = ({
   isHighContrastMode,
   handleHighContrastMode,
 }: Props) => {
+  const { messages } = useLocale()
+
   return (
-    <BaseModal title="Settings" isOpen={isOpen} handleClose={handleClose}>
-      <div className="settings-group flex flex-col mt-3 divide-y">
+    <BaseModal
+      title={messages.settings}
+      isOpen={isOpen}
+      handleClose={handleClose}
+    >
+      <div className="settings-group">
         <SettingsToggle
-          settingName="Hard Mode"
+          settingName={messages.hardMode}
           flag={isHardMode}
           handleFlag={handleHardMode}
-          description={HARD_MODE_DESCRIPTION}
+          description={messages.hardModeDescription}
         />
         <SettingsToggle
-          settingName="Dark Mode"
+          settingName={messages.darkMode}
           flag={isDarkMode}
           handleFlag={handleDarkMode}
+          description={messages.darkModeDescription}
         />
         <SettingsToggle
-          settingName="High Contrast Mode"
+          settingName={messages.highContrastMode}
           flag={isHighContrastMode}
           handleFlag={handleHighContrastMode}
-          description={HIGH_CONTRAST_MODE_DESCRIPTION}
+          description={messages.highContrastDescription}
         />
       </div>
     </BaseModal>

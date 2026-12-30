@@ -1,27 +1,211 @@
-export const GAME_TITLE = import.meta.env.VITE_GAME_NAME!
+export type Locale = 'en' | 'zh'
 
-export const WIN_MESSAGES = ['Great Job!', 'Awesome', 'Well done!']
-export const GAME_COPIED_MESSAGE = 'Game copied to clipboard'
-export const NOT_ENOUGH_LETTERS_MESSAGE = 'Not enough letters'
-export const WORD_NOT_FOUND_MESSAGE = 'Word not found'
-export const HARD_MODE_ALERT_MESSAGE =
-  'Hard Mode can only be enabled at the start!'
-export const HARD_MODE_DESCRIPTION =
-  'Any revealed hints must be used in subsequent guesses'
-export const HIGH_CONTRAST_MODE_DESCRIPTION = 'For improved color vision'
-export const CORRECT_WORD_MESSAGE = (solution: string) =>
-  `The word was ${solution}`
-export const WRONG_SPOT_MESSAGE = (guess: string, position: number) =>
-  `Must use ${guess} in position ${position}`
-export const NOT_CONTAINED_MESSAGE = (letter: string) =>
-  `Guess must contain ${letter}`
-export const ENTER_TEXT = 'Enter'
-export const DELETE_TEXT = 'Delete'
-export const STATISTICS_TITLE = 'Statistics'
-export const GUESS_DISTRIBUTION_TEXT = 'Guess Distribution'
-export const NEW_WORD_TEXT = 'New word in'
-export const SHARE_TEXT = 'Share'
-export const TOTAL_TRIES_TEXT = 'Total tries'
-export const SUCCESS_RATE_TEXT = 'Success rate'
-export const CURRENT_STREAK_TEXT = 'Current streak'
-export const BEST_STREAK_TEXT = 'Best streak'
+export const dictionaries = {
+  en: {
+    locale: 'en',
+    htmlLang: 'en',
+    gameTitle: import.meta.env.VITE_GAME_NAME || 'Reactle',
+    brandMark: 'R',
+    brandSubtitle: 'Daily English word puzzle',
+    documentTitle: 'Reactle – Daily English Word Puzzle',
+    pageDescription:
+      'Play Reactle, a free daily English word puzzle. Guess the five-letter word in six tries, use color clues, and track your statistics in the browser.',
+    socialDescription:
+      'Guess a five-letter English word in six tries. Use the color clues, track your statistics, and return for a new puzzle every day.',
+    imageAlt:
+      'Reactle, a daily English word puzzle with five colorful letter tiles',
+    ogLocale: 'en_US',
+    skipToGame: 'Skip to game',
+    gameControls: 'Game controls',
+    switchLanguage: 'Switch to Chinese',
+    languageTarget: '中文',
+    howToPlay: 'How to play',
+    statistics: 'Statistics',
+    settings: 'Settings',
+    closeDialog: 'Close dialog',
+    puzzleHeading: 'Daily puzzle',
+    puzzleInstruction: 'Find the five-letter English word in six guesses.',
+    guessesLabel: 'guesses',
+    keyboardHeading: 'Keyboard',
+    keyboardHint:
+      'You can also type, delete, and submit with a physical keyboard.',
+    onScreenKeyboard: 'On-screen keyboard',
+    hardModeActive: 'Hard Mode on',
+    enter: 'Enter',
+    delete: 'Delete',
+    submitGuess: 'Submit guess',
+    deleteLastLetter: 'Delete last letter',
+    emptyCell: 'Empty',
+    letter: (value: string) => `Letter ${value}`,
+    correctSpot: ', correct spot',
+    presentSpot: ', in the word but wrong spot',
+    absentSpot: ', not in the word',
+    winMessages: ['Great job!', 'Awesome', 'Well done!'],
+    gameCopied: 'Game copied to clipboard',
+    notEnoughLetters: 'Not enough letters',
+    wordNotFound: 'Word not found',
+    hardModeAlert: 'Hard Mode can only be enabled at the start!',
+    correctWord: (solution: string) => `The word was ${solution}`,
+    wrongSpot: (letter: string, position: number) =>
+      `Must use ${letter} in position ${position}`,
+    notContained: (letter: string) => `Guess must contain ${letter}`,
+    hardMode: 'Hard Mode',
+    hardModeDescription:
+      'Any revealed hints must be used in subsequent guesses',
+    darkMode: 'Dark Mode',
+    darkModeDescription: 'Use a darker theme for low-light environments',
+    highContrastMode: 'High Contrast Mode',
+    highContrastDescription: 'Use orange and cyan for improved color vision',
+    guessDistribution: 'Guess distribution',
+    newWordIn: 'New word in',
+    share: 'Share result',
+    totalTries: 'Games played',
+    successRate: 'Win rate',
+    currentStreak: 'Current streak',
+    bestStreak: 'Best streak',
+    noStats: 'Complete your first puzzle to start building your statistics.',
+    dailyChallenge: 'The daily challenge',
+    intro:
+      'Guess the five-letter English word in six tries. Each guess must be a valid word. Submit it with Enter, then use the tile colors to guide your next guess.',
+    readingColors: 'Reading the colors',
+    exampleCorrectLabel: 'WEARY example: W is in the correct position',
+    exampleCorrectText: 'The letter W is in the word and in the correct spot.',
+    examplePresentLabel:
+      'PILOT example: L is in the word but in the wrong position',
+    examplePresentText: 'The letter L is in the word but in the wrong spot.',
+    exampleAbsentLabel: 'VAGUE example: U is not in the word',
+    exampleAbsentText: 'The letter U is not in the word in any spot.',
+    faqHeading: 'Frequently asked questions',
+    faq: [
+      {
+        question: 'What do the tile colors mean?',
+        answer:
+          'Green means a letter is in the correct spot, orange means it is in the word but in another spot, and gray means it is not in the word. In High Contrast Mode, correct and present letters use orange and cyan instead.',
+      },
+      {
+        question: 'Can I play with a physical keyboard?',
+        answer:
+          'Yes. Type letters, press Backspace to delete, and press Enter to submit a guess.',
+      },
+      {
+        question: 'How often is there a new puzzle?',
+        answer:
+          'A new puzzle is available every day. The Statistics dialog shows a countdown to the next word after a completed game.',
+      },
+      {
+        question: 'Where are my progress and statistics saved?',
+        answer:
+          "Your current puzzle, settings, language, and statistics are stored in this browser's local storage. Clearing this site's browser data can reset them.",
+      },
+      {
+        question: 'What does Hard Mode do?',
+        answer:
+          'Hard Mode requires later guesses to use the hints revealed by earlier guesses. You can enable it in Settings before your first guess.',
+      },
+    ],
+    infoSource: 'Reactle is based on the open-source React Wordle project.',
+    viewSource: 'View the original source on GitHub',
+  },
+  zh: {
+    locale: 'zh',
+    htmlLang: 'zh-CN',
+    gameTitle: '字谜工作台',
+    brandMark: '字',
+    brandSubtitle: '每日英文单词谜题',
+    documentTitle: '字谜工作台 – 每日英文单词谜题',
+    pageDescription:
+      '免费游玩字谜工作台，每日更新英文五字母单词谜题。六次猜词机会、颜色提示与本地统计，打开浏览器即可游玩。',
+    socialDescription:
+      '在六次机会内猜出五个字母的英文单词，根据颜色提示寻找答案，记录统计，并每天回来迎接新谜题。',
+    imageAlt: '字谜工作台，每日英文单词谜题的彩色字母棋盘',
+    ogLocale: 'zh_CN',
+    skipToGame: '跳到游戏区域',
+    gameControls: '游戏控制',
+    switchLanguage: '切换到英文',
+    languageTarget: 'EN',
+    howToPlay: '玩法说明',
+    statistics: '统计',
+    settings: '设置',
+    closeDialog: '关闭对话框',
+    puzzleHeading: '每日谜题',
+    puzzleInstruction: '在六次机会内猜出五个字母的英文单词。',
+    guessesLabel: '次猜测',
+    keyboardHeading: '输入键盘',
+    keyboardHint: '也可以使用实体键盘输入、退格和提交。',
+    onScreenKeyboard: '屏幕键盘',
+    hardModeActive: '困难模式已开启',
+    enter: '提交',
+    delete: '删除',
+    submitGuess: '提交猜测',
+    deleteLastLetter: '删除上一个字母',
+    emptyCell: '空格',
+    letter: (value: string) => `字母 ${value}`,
+    correctSpot: '，位置正确',
+    presentSpot: '，字母正确但位置不对',
+    absentSpot: '，不在答案中',
+    winMessages: ['漂亮！', '猜对了！', '做得好！'],
+    gameCopied: '成绩已复制到剪贴板',
+    notEnoughLetters: '字母数量不足',
+    wordNotFound: '单词不在词库中',
+    hardModeAlert: '只能在首次猜测前开启困难模式！',
+    correctWord: (solution: string) => `正确答案是 ${solution}`,
+    wrongSpot: (letter: string, position: number) =>
+      `第 ${position} 个位置必须使用字母 ${letter}`,
+    notContained: (letter: string) => `猜测中必须包含字母 ${letter}`,
+    hardMode: '困难模式',
+    hardModeDescription: '后续猜测必须使用已揭示的线索',
+    darkMode: '深色模式',
+    darkModeDescription: '使用适合低光环境的深色配色',
+    highContrastMode: '高对比度模式',
+    highContrastDescription: '使用橙色和青色提高色彩辨识度',
+    guessDistribution: '猜测分布',
+    newWordIn: '新谜题倒计时',
+    share: '分享成绩',
+    totalTries: '游玩次数',
+    successRate: '胜率',
+    currentStreak: '当前连胜',
+    bestStreak: '最佳连胜',
+    noStats: '完成第一局后，这里会显示你的统计。',
+    dailyChallenge: '每日挑战',
+    intro:
+      '在六次机会内猜出五个字母的英文单词。每次输入都必须是有效单词，按回车提交，再根据方块颜色寻找下一次猜测的线索。',
+    readingColors: '看懂颜色提示',
+    exampleCorrectLabel: 'WEARY 示例：W 的位置正确',
+    exampleCorrectText: '字母 W 在答案中，并且位置正确。',
+    examplePresentLabel: 'PILOT 示例：L 在答案中，但位置不对',
+    examplePresentText: '字母 L 在答案中，但位置不对。',
+    exampleAbsentLabel: 'VAGUE 示例：U 不在答案中',
+    exampleAbsentText: '字母 U 不在答案的任何位置。',
+    faqHeading: '常见问题',
+    faq: [
+      {
+        question: '方块颜色分别代表什么？',
+        answer:
+          '绿色表示字母和位置都正确，橙色表示字母在答案中但位置不对，灰色表示字母不在答案中。高对比度模式下，正确和位置不对的字母分别使用橙色和青色。',
+      },
+      {
+        question: '可以使用实体键盘吗？',
+        answer: '可以。直接输入字母，按退格键删除，按回车键提交猜测。',
+      },
+      {
+        question: '多久更新一次谜题？',
+        answer:
+          '每天更新一次。完成游戏后，统计窗口会显示距离下一个谜题的倒计时。',
+      },
+      {
+        question: '进度和统计保存在哪里？',
+        answer:
+          '当前谜题、设置、语言和统计都保存在此浏览器的本地存储中。清除此网站的浏览数据可能会重置这些内容。',
+      },
+      {
+        question: '困难模式有什么规则？',
+        answer:
+          '困难模式要求后续猜测使用此前揭示的线索。可以在首次猜测前前往设置开启。',
+      },
+    ],
+    infoSource: '字谜工作台基于开源项目 React Wordle。',
+    viewSource: '在 GitHub 查看原始项目',
+  },
+}
+
+export type Messages = typeof dictionaries.en

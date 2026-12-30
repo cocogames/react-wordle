@@ -1,10 +1,5 @@
 import { GameStats } from '../../lib/localStorage'
-import {
-  TOTAL_TRIES_TEXT,
-  SUCCESS_RATE_TEXT,
-  CURRENT_STREAK_TEXT,
-  BEST_STREAK_TEXT,
-} from '../../constants/strings'
+import { useLocale } from '../../context/LocaleContext'
 
 type Props = {
   gameStats: GameStats
@@ -18,20 +13,28 @@ const StatItem = ({
   value: string | number
 }) => {
   return (
-    <div className="items-center justify-center m-1 w-1/4 dark:text-white">
-      <div className="stat-value text-3xl font-bold">{value}</div>
-      <div className="stat-label text-xs">{label}</div>
+    <div className="stat-item">
+      <div className="stat-value">{value}</div>
+      <div className="stat-label">{label}</div>
     </div>
   )
 }
 
 export const StatBar = ({ gameStats }: Props) => {
+  const { messages } = useLocale()
+
   return (
-    <div className="flex justify-center my-2">
-      <StatItem label={TOTAL_TRIES_TEXT} value={gameStats.totalGames} />
-      <StatItem label={SUCCESS_RATE_TEXT} value={`${gameStats.successRate}%`} />
-      <StatItem label={CURRENT_STREAK_TEXT} value={gameStats.currentStreak} />
-      <StatItem label={BEST_STREAK_TEXT} value={gameStats.bestStreak} />
+    <div className="stats-grid">
+      <StatItem label={messages.totalTries} value={gameStats.totalGames} />
+      <StatItem
+        label={messages.successRate}
+        value={`${gameStats.successRate}%`}
+      />
+      <StatItem
+        label={messages.currentStreak}
+        value={gameStats.currentStreak}
+      />
+      <StatItem label={messages.bestStreak} value={gameStats.bestStreak} />
     </div>
   )
 }

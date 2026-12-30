@@ -1,8 +1,13 @@
 import { WORDS } from '../constants/wordlist'
 import { VALID_GUESSES } from '../constants/validGuesses'
-import { WRONG_SPOT_MESSAGE, NOT_CONTAINED_MESSAGE } from '../constants/strings'
+import { dictionaries } from '../constants/strings'
 import { getGuessStatuses } from './statuses'
 import { default as GraphemeSplitter } from 'grapheme-splitter'
+
+type RevealMessages = {
+  wrongSpot: (letter: string, position: number) => string
+  notContained: (letter: string) => string
+}
 
 export const isWordInWordList = (word: string) => {
   return (
@@ -18,7 +23,11 @@ export const isWinningWord = (word: string) => {
 // build a set of previously revealed letters - present and correct
 // guess must use correct letters in that space and any other revealed letters
 // also check if all revealed instances of a letter are used (i.e. two C's)
-export const findFirstUnusedReveal = (word: string, guesses: string[]) => {
+export const findFirstUnusedReveal = (
+  word: string,
+  guesses: string[],
+  messages: RevealMessages = dictionaries.en
+) => {
   if (guesses.length === 0) {
     return false
   }
@@ -32,7 +41,7 @@ export const findFirstUnusedReveal = (word: string, guesses: string[]) => {
       lettersLeftArray.push(guess[i])
     }
     if (statuses[i] === 'correct' && word[i] !== guess[i]) {
-      return WRONG_SPOT_MESSAGE(guess[i], i + 1)
+      return messages.wrongSpot(guess[i], i + 1)
     }
   }
 
@@ -47,7 +56,7 @@ export const findFirstUnusedReveal = (word: string, guesses: string[]) => {
   }
 
   if (lettersLeftArray.length > 0) {
-    return NOT_CONTAINED_MESSAGE(lettersLeftArray[0])
+    return messages.notContained(lettersLeftArray[0])
   }
   return false
 }

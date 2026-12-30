@@ -4,6 +4,7 @@ import './index.css'
 import App from './App'
 import reportWebVitals from './reportWebVitals'
 import { AlertProvider } from './context/AlertContext'
+import { LocaleProvider } from './context/LocaleContext'
 
 declare global {
   interface Window {
@@ -41,9 +42,11 @@ if (import.meta.env.PROD) {
 
 ReactDOM.render(
   <React.StrictMode>
-    <AlertProvider>
-      <App />
-    </AlertProvider>
+    <LocaleProvider>
+      <AlertProvider>
+        <App />
+      </AlertProvider>
+    </LocaleProvider>
   </React.StrictMode>,
   document.getElementById('root')
 )
